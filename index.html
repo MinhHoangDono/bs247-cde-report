@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BS247 — Báo cáo hiệu quả Marketing Asset · Order tháng 11/2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #E2E8F0; color: #0F172A; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* Slide 16:9 cố định 1280×720, co giãn theo màn hình bằng zoom (JS) */
+    .slide {
+      width: 1280px; height: 720px; position: relative; overflow: hidden;
+      background: #FFFFFF; margin: 24px auto; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+      padding: 44px 56px 56px; display: flex; flex-direction: column;
+    }
+    .slide-cover { background: #003B95; color: #FFFFFF; justify-content: center; }
+    .slide-footer {
+      position: absolute; left: 56px; right: 56px; bottom: 22px;
+      display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #64748B;
+    }
+
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      body { background: #FFFFFF; }
+      .slide { zoom: 1 !important; margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: BÌA -->
+  <section class="slide slide-cover">
+    <p class="text-base font-extrabold uppercase tracking-widest text-[#F59E0B]">BS247 · MKT Analytics</p>
+    <h1 class="text-6xl font-extrabold leading-tight mt-4 max-w-4xl">Báo cáo hiệu quả Marketing Asset</h1>
+    <p class="text-2xl font-bold text-blue-100 mt-5">Pop-up In-App · Order tháng 11/2026</p>
+    <div class="slide-footer" style="color:#BFDBFE"><span>Bác Sĩ 247</span><span>01 / 07</span></div>
+  </section>
+
+  <!-- SLIDE 2: TỔNG QUAN -->
+  <section class="slide">
+    <p class="text-base font-extrabold text-[#1877F2] uppercase tracking-wider">Tổng quan</p>
+    <h2 class="text-4xl font-extrabold text-[#003B95] mt-1">5 use case tháng 11</h2>
+    <table class="w-full mt-5 border-collapse text-left">
+      <thead>
+        <tr class="text-sm font-extrabold uppercase text-[#003B95] border-b-4 border-[#003B95]">
+          <th class="py-3 pr-4 w-[200px]">Use case</th>
+          <th class="py-3 pr-4">Tệp khách hàng</th>
+          <th class="py-3 pr-4 w-[150px]">Mục tiêu</th>
+          <th class="py-3 pr-4 w-[150px]">Hình thức</th>
+          <th class="py-3 w-[190px]">Design</th>
+        </tr>
+      </thead>
+      <tbody id="overview-body" class="text-base"></tbody>
+    </table>
+    <div class="slide-footer"><span>BS247 · Order tháng 11/2026</span><span>02 / 07</span></div>
+  </section>
+
+  <!-- SLIDE 3–7: MỖI UC MỘT SLIDE (render bằng JS) -->
+  <div id="uc-slides"></div>
+
+  <script>
+    // Dữ liệu từ sheet "Order 11-26".
+    // Cột U = Delivered, V = Total Clicks, X = Learning (chỉ có ở dòng Option 1).
+    // delivered/clicks: null = chưa có số liệu.
+    const UCS = /*UCS_START*/[
+  {
+    "id": "UC1",
+    "title": "Onboarding · Chủ hộ gia đình",
+    "segment": "Chủ hộ family package hoặc chủ hộ gia đình có vaccine, chưa onboard BS247",
+    "goal": "Onboarding",
+    "format": "Pop-up · A/B",
+    "options": [
+      {
+        "name": "Theo dõi hồ sơ con nhỏ & bố mẹ",
+        "delivered": 387,
+        "clicks": 47,
+        "image": "assets/order-11-26/uc1-opt1.png"
+      },
+      {
+        "name": "Bác sĩ miễn phí cả gia đình",
+        "delivered": 416,
+        "clicks": 39,
+        "image": "assets/order-11-26/uc1-opt2.png"
+      }
+    ],
+    "learnings": [
+      "Đổi CTA thành hành động cụ thể, thay cho “Chạm vào xem ngay”.",
+      "Dùng màn hình tính năng thật (huyết áp, đường huyết, hồ sơ bố mẹ), khớp với headline."
+    ]
+  },
+  {
+    "id": "UC2",
+    "title": "Acquisition · Đã tạo hồ sơ, chưa dùng tính năng",
+    "segment": "Đã tạo hồ sơ xong nhưng chưa dùng tính năng nào",
+    "goal": "Acquisition",
+    "format": "Pop-up · A/B",
+    "options": [
+      {
+        "name": "Bác sĩ riêng đồng hành 1:1",
+        "delivered": 194,
+        "clicks": 21,
+        "image": "assets/order-11-26/uc2-opt1.png"
+      },
+      {
+        "name": "Hỏi nhanh đáp liền",
+        "delivered": 200,
+        "clicks": 12,
+        "image": "assets/order-11-26/uc2-opt2.png"
+      }
+    ],
+    "learnings": [
+      "Đổi CTA thành “Nhận tư vấn ngay”.",
+      "Đưa Bác Sĩ 247 lên đầu headline: “Bác sĩ 247 luôn sẵn sàng giải đáp thắc mắc về sức khỏe của bạn”, thay cho “Tất tần tật về sức khỏe, có bác sĩ 247 luôn đồng hành”."
+    ]
+  },
+  {
+    "id": "UC3",
+    "title": "Retention · Đã đo huyết áp hoặc dùng báo cáo tuần",
+    "segment": "Đã từng đo huyết áp hoặc dùng báo cáo tuần",
+    "goal": "Retention",
+    "format": "Pop-up · A/B",
+    "options": [
+      {
+        "name": "Đọc & phân tích huyết áp bản thân",
+        "delivered": 111,
+        "clicks": 15,
+        "image": "assets/order-11-26/uc3-opt1.png"
+      },
+      {
+        "name": "Cập nhật huyết áp cho người thân",
+        "delivered": 102,
+        "clicks": 8,
+        "image": "assets/order-11-26/uc3-opt2.png"
+      }
+    ],
+    "learnings": [
+      "Ưu tiên thông điệp về chỉ số đường huyết và huyết áp thay cho tính năng báo cáo tuần: dễ hiểu hơn với khách hàng và là mối quan tâm đầu tiên."
+    ]
+  },
+  {
+    "id": "UC4",
+    "title": "Onboarding · Bệnh tim mạch, huyết áp",
+    "segment": "Bệnh tim mạch, huyết áp, chưa onboard BS247; đã mua thuốc tim mạch & huyết áp, mỡ máu, TPCN hỗ trợ tim mạch và phòng đột quỵ",
+    "goal": "Onboarding",
+    "format": "Pop-up · A/B",
+    "options": [
+      {
+        "name": "Đồng hành quản lý bệnh mãn tính",
+        "delivered": 387,
+        "clicks": 47,
+        "image": "assets/order-11-26/uc4-opt1.png"
+      },
+      {
+        "name": "Giải đáp thắc mắc cùng bác sĩ đồng hành",
+        "delivered": 416,
+        "clicks": 39,
+        "image": "assets/order-11-26/uc4-opt2.png"
+      }
+    ],
+    "learnings": [
+      "Đưa Bác Sĩ 247 lên đầu headline, nhấn các giá trị của app: 1:1, đồng hành, miễn phí để chăm sóc cả gia đình."
+    ]
+  }
+]/*UCS_END*/;
+
+    // ---------- Helpers ----------
+    const fmtNum = v => (v == null ? '—' : v.toLocaleString('vi-VN'));
+    const fmtPct = v => (v == null ? '—' : v.toFixed(2).replace('.', ',') + '%');
+    const ctrOf = (d, c) => (d ? (c / d) * 100 : null);
+
+    // ---------- Slide 2: tổng quan ----------
+    function renderOverview() {
+      document.getElementById('overview-body').innerHTML = UCS.map(u => `
+        <tr class="border-b-2 border-slate-200 align-middle">
+          <td class="py-1.5 pr-4">
+            <p class="text-xl font-extrabold text-[#003B95]">${u.id}</p>
+          </td>
+          <td class="py-1.5 pr-4 font-bold text-[#0F172A] leading-snug">${u.segment}</td>
+          <td class="py-1.5 pr-4 font-extrabold">${u.goal}</td>
+          <td class="py-1.5 pr-4 font-extrabold">${u.format}</td>
+          <td class="py-1.5">
+            <div class="flex gap-2">
+              ${u.options.map(o => `<img src="${o.image}" alt="${o.name}" title="${o.name}" loading="lazy" class="h-[64px] w-auto rounded border border-slate-300 bg-slate-100" />`).join('')}
+            </div>
+          </td>
+        </tr>`).join('');
+    }
+
+    // ---------- Slide 3–7: mỗi UC một slide ----------
+    function renderUCSlides() {
+      const total = UCS.length + 2;
+      document.getElementById('uc-slides').innerHTML = UCS.map((u, i) => {
+        const pageNo = String(i + 3).padStart(2, '0');
+        const images = u.options.map((o, j) => `
+          <div class="flex flex-col items-center">
+            <img src="${o.image}" alt="${o.name}" loading="lazy" class="h-[240px] w-[160px] object-cover object-top rounded-lg border border-slate-300 bg-slate-100" />
+            <p class="text-sm font-extrabold text-[#64748B] mt-2">Option ${j + 1}</p>
+          </div>`).join('');
+
+        const perf = u.options.map((o, j) => {
+          const ctr = ctrOf(o.delivered, o.clicks);
+          return `
+            <div class="border-2 border-slate-200 rounded-lg p-4">
+              <p class="text-sm font-extrabold text-[#64748B] uppercase">Option ${j + 1}</p>
+              <p class="text-base font-extrabold text-[#0F172A] leading-snug">${o.name}</p>
+              <div class="flex items-end justify-between mt-2">
+                <p class="mono text-4xl font-extrabold text-[#003B95]">${fmtPct(ctr)}</p>
+                <p class="mono text-sm font-bold text-right text-[#334155]">${fmtNum(o.delivered)} hiển thị<br/>${fmtNum(o.clicks)} click</p>
+              </div>
+            </div>`;
+        }).join('');
+
+        const learnings = u.learnings.map(l => `<li>${l}</li>`).join('');
+
+        return `
+          <section class="slide">
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="mono text-base font-extrabold bg-[#003B95] text-white px-3 py-0.5 rounded">${u.id}</span>
+              </div>
+              <h2 class="text-3xl font-extrabold text-[#003B95] leading-tight mt-3">${u.title}</h2>
+              <div class="grid grid-cols-3 gap-4 mt-4 text-sm">
+                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Tệp khách hàng</p><p class="font-bold leading-snug mt-0.5">${u.segment}</p></div>
+                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Mục tiêu</p><p class="font-bold mt-0.5">${u.goal}</p></div>
+                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Hình thức</p><p class="font-bold mt-0.5">${u.format}</p></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-[360px_1fr_1fr] gap-6 mt-6">
+              <div class="flex gap-4 justify-center">${images}</div>
+
+              <div class="space-y-3">
+                ${perf}
+              </div>
+
+              <div class="bg-[#003B95] text-white rounded-xl p-5">
+                <p class="text-base font-extrabold text-[#F59E0B] uppercase mb-3">Bài học chính</p>
+                <ul class="list-disc pl-5 space-y-2.5 text-base font-semibold leading-snug">${learnings}</ul>
+              </div>
+            </div>
+
+            <div class="slide-footer"><span>BS247 · Order tháng 11/2026</span><span>${pageNo} / ${String(total).padStart(2, '0')}</span></div>
+          </section>`;
+      }).join('');
+    }
+
+    // ---------- Co giãn slide theo màn hình (giữ tỷ lệ 16:9) ----------
+    function fitSlides() {
+      const scale = Math.min(1, (window.innerWidth - 32) / 1280);
+      document.querySelectorAll('.slide').forEach(el => { el.style.zoom = scale; });
+    }
+
+    renderOverview();
+    renderUCSlides();
+    fitSlides();
+    window.addEventListener('resize', fitSlides);
+  </script>
+</body>
+</html>
