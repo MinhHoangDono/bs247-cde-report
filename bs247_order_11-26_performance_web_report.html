@@ -66,7 +66,7 @@
           <th class="py-3 pr-4">Tệp khách hàng</th>
           <th class="py-3 pr-4 w-[150px]">Mục tiêu</th>
           <th class="py-3 pr-4 w-[150px]">Hình thức</th>
-          <th class="py-3 w-[190px]">Design</th>
+          <th class="py-3 w-[190px]">Thiết kế</th>
         </tr>
       </thead>
       <tbody id="overview-body" class="text-base"></tbody>
@@ -103,8 +103,8 @@
       }
     ],
     "learnings": [
-      "Đổi CTA thành hành động cụ thể, thay cho “Chạm vào xem ngay”.",
-      "Dùng màn hình tính năng thật (huyết áp, đường huyết, hồ sơ bố mẹ), khớp với headline."
+      "Call-to-action: đổi thành “Tạo Hồ Sơ Ngay”, thay cho “Chạm vào xem ngay”.",
+      "Màn hình tính năng thật (kèm huyết áp, đường huyết, hồ sơ bố mẹ), đúng với Tiêu đề."
     ]
   },
   {
@@ -128,8 +128,8 @@
       }
     ],
     "learnings": [
-      "Đổi CTA thành “Nhận tư vấn ngay”.",
-      "Đưa Bác Sĩ 247 lên đầu headline: “Bác sĩ 247 luôn sẵn sàng giải đáp thắc mắc về sức khỏe của bạn”, thay cho “Tất tần tật về sức khỏe, có bác sĩ 247 luôn đồng hành”."
+      "Call-to-action: đổi thành “Nhận tư vấn ngay”, thay cho “Chạm vào xem ngay”.",
+      "Tiêu đề: đặt Bác Sĩ 247 lên đầu, “Bác sĩ 247 luôn sẵn sàng giải đáp thắc mắc về sức khỏe của bạn”, thay cho “Tất tần tật về sức khỏe, có bác sĩ 247 luôn đồng hành”."
     ]
   },
   {
@@ -153,7 +153,7 @@
       }
     ],
     "learnings": [
-      "Ưu tiên thông điệp về chỉ số đường huyết và huyết áp thay cho tính năng báo cáo tuần: dễ hiểu hơn với khách hàng và là mối quan tâm đầu tiên."
+      "Thông điệp cập nhật chỉ số đường huyết và huyết áp tốt hơn tính năng báo cáo tuần: dễ hiểu với khách hàng và là mối quan tâm đầu tiên."
     ]
   },
   {
@@ -177,7 +177,7 @@
       }
     ],
     "learnings": [
-      "Đưa Bác Sĩ 247 lên đầu headline, nhấn các giá trị của app: 1:1, đồng hành, miễn phí để chăm sóc cả gia đình."
+      "Tiêu đề: đưa Bác Sĩ 247 lên đầu, nhấn mạnh các giá trị của app: 1:1, đồng hành, miễn phí để chăm sóc cho gia đình."
     ]
   }
 ]/*UCS_END*/;
@@ -212,19 +212,19 @@
         const pageNo = String(i + 3).padStart(2, '0');
         const images = u.options.map((o, j) => `
           <div class="flex flex-col items-center">
-            <img src="${o.image}" alt="${o.name}" loading="lazy" class="h-[240px] w-[160px] object-cover object-top rounded-lg border border-slate-300 bg-slate-100" />
+            <img src="${o.image}" alt="${o.name}" loading="lazy" class="h-[370px] w-auto rounded-lg border border-slate-300 bg-slate-100" />
             <p class="text-sm font-extrabold text-[#64748B] mt-2">Option ${j + 1}</p>
           </div>`).join('');
 
         const perf = u.options.map((o, j) => {
           const ctr = ctrOf(o.delivered, o.clicks);
           return `
-            <div class="border-2 border-slate-200 rounded-lg p-4">
-              <p class="text-sm font-extrabold text-[#64748B] uppercase">Option ${j + 1}</p>
-              <p class="text-base font-extrabold text-[#0F172A] leading-snug">${o.name}</p>
-              <div class="flex items-end justify-between mt-2">
-                <p class="mono text-4xl font-extrabold text-[#003B95]">${fmtPct(ctr)}</p>
-                <p class="mono text-sm font-bold text-right text-[#334155]">${fmtNum(o.delivered)} hiển thị<br/>${fmtNum(o.clicks)} click</p>
+            <div class="border-2 border-slate-200 rounded-lg p-3">
+              <p class="text-xs font-extrabold text-[#64748B] uppercase">Option ${j + 1}</p>
+              <p class="text-sm font-extrabold text-[#0F172A] leading-snug">${o.name}</p>
+              <div class="flex items-end justify-between mt-1">
+                <p class="mono text-3xl font-extrabold text-[#003B95]">${fmtPct(ctr)}</p>
+                <p class="mono text-sm font-bold text-right text-[#334155]">${fmtNum(o.delivered)} hiển thị</p>
               </div>
             </div>`;
         }).join('');
@@ -245,16 +245,16 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-[360px_1fr_1fr] gap-6 mt-6">
+            <div class="grid grid-cols-[600px_1fr_1fr] gap-6 mt-6">
               <div class="flex gap-4 justify-center">${images}</div>
 
               <div class="space-y-3">
                 ${perf}
               </div>
 
-              <div class="bg-[#003B95] text-white rounded-xl p-5">
-                <p class="text-base font-extrabold text-[#F59E0B] uppercase mb-3">Bài học chính</p>
-                <ul class="list-disc pl-5 space-y-2.5 text-base font-semibold leading-snug">${learnings}</ul>
+              <div class="bg-[#003B95] text-white rounded-xl p-4">
+                <p class="text-sm font-extrabold text-[#F59E0B] uppercase mb-2">Bài học chính</p>
+                <ul class="list-disc pl-4 space-y-2 text-sm font-semibold leading-snug">${learnings}</ul>
               </div>
             </div>
 
