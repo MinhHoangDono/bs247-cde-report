@@ -218,7 +218,22 @@
         ]
       ],
       "oct_group_label": "Chủ hộ gia đình",
-      "oct_winner_idx": 1
+      "oct_winner_idx": 1,
+      "combined_label": "Chủ hộ gia đình · CTR tháng 11: 12,14%",
+      "combined": [
+        [
+          "Tiêu đề",
+          "Giữ nguyên “Bác sĩ cho cả nhà miễn phí” — chữ lớn, nêu thẳng lợi ích."
+        ],
+        [
+          "Hình ảnh & Giá trị",
+          "Giữ bố cục tinh gọn, thay hình minh họa bằng giao diện quản lý hồ sơ người thân thực tế."
+        ],
+        [
+          "CTA",
+          "Đổi “Chạm để xem ngay” thành “Tạo hồ sơ ngay” để thúc đẩy hành động cụ thể."
+        ]
+      ]
     },
     {
       "label": "Tệp cảm cúm & bệnh mạn tính",
@@ -281,7 +296,22 @@
         ]
       ],
       "oct_group_label": "cùng 2 banner, 2 tệp",
-      "oct_winner_idx": 1
+      "oct_winner_idx": 1,
+      "combined_label": "Tệp cảm cúm & bệnh mạn tính · CTR tháng 11: 10,82%",
+      "combined": [
+        [
+          "Tiêu đề",
+          "Đưa thương hiệu lên đầu (“Bác Sĩ 247 luôn sẵn sàng”) thay vì chỉ đặt câu hỏi triệu chứng để tăng uy tín."
+        ],
+        [
+          "Hình ảnh & Giá trị",
+          "Nhấn mạnh bác sĩ đồng hành giải đáp 1:1, tạo cảm giác an tâm tức thì."
+        ],
+        [
+          "CTA",
+          "Đổi sang “Nhận tư vấn ngay” để làm rõ quyền lợi nhận được sau khi bấm."
+        ]
+      ]
     }
   ],
   "note": "Số tháng 10 lấy từ review giao ban (trang 09–10). Tệp và thời gian khác tháng 11, chỉ đối chiếu xu hướng."
@@ -351,15 +381,14 @@
         return `
           <div class="flex gap-4 items-stretch border-t border-slate-100 pt-4 first:border-0 first:pt-0">
             ${groupCard}
-            <div class="flex gap-3 flex-1">
-              <div class="flex-1 border-l-4 border-[#F59E0B] bg-[#F8FAFC] rounded-r-xl px-3 py-2.5">
-                <p class="text-xs font-extrabold text-[#003B95] uppercase tracking-wide mb-1.5">Bài học từ tháng 10</p>
-                <ul class="space-y-1.5 text-sm font-semibold text-[#0F172A] leading-snug">${it.lessons.map(axis).join('')}</ul>
-              </div>
-              <div class="flex-1 bg-[#0B1F4B] text-white rounded-xl px-3 py-2.5">
-                <p class="text-xs font-extrabold uppercase tracking-wide text-[#93C5FD] mb-1.5">Áp dụng tháng 11 <span class="text-[#34D399]">(${it.nov_label})</span></p>
-                <ul class="space-y-1.5 text-sm font-semibold leading-snug">${it.applied.map(axisW).join('')}</ul>
-              </div>
+            <div class="flex-1 bg-[#0B1F4B] text-white rounded-xl px-4 py-3">
+              <p class="text-xs font-extrabold uppercase tracking-wide text-[#93C5FD] mb-2">
+                Bài học & Cải tiến tháng 11
+                <span class="ml-2 text-[#34D399]">· ${it.combined_label || it.label}</span>
+              </p>
+              <ul class="space-y-2 text-sm font-semibold leading-snug">
+                ${(it.combined || []).map(r => `<li><span class="font-extrabold text-[#93C5FD]">${r[0]}:</span> ${r[1]}</li>`).join('')}
+              </ul>
             </div>
           </div>`;
       }).join('');
