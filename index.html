@@ -206,9 +206,21 @@
         "assets/order-11-26/uc1-t10-opt2.jpg"
       ],
       "oct_ctrs": [
-        "5,3%",
-        "7,1%"
-      ]
+        [
+          {
+            "label": "Opt1",
+            "value": "5,3%"
+          }
+        ],
+        [
+          {
+            "label": "Opt2",
+            "value": "7,1%"
+          }
+        ]
+      ],
+      "oct_group_label": "Chủ hộ gia đình",
+      "oct_winner_idx": 1
     },
     {
       "label": "Tệp cảm cúm & bệnh mạn tính",
@@ -249,9 +261,29 @@
         "assets/order-11-26/uc2-t10-opt2.jpg"
       ],
       "oct_ctrs": [
-        "6,5% / 5,7%",
-        "8,7% / 8,1%"
-      ]
+        [
+          {
+            "label": "Tệp cảm cúm",
+            "value": "6,5%"
+          },
+          {
+            "label": "Tệp mạn tính",
+            "value": "5,7%"
+          }
+        ],
+        [
+          {
+            "label": "Tệp cảm cúm",
+            "value": "8,7%"
+          },
+          {
+            "label": "Tệp mạn tính",
+            "value": "8,1%"
+          }
+        ]
+      ],
+      "oct_group_label": "cùng 2 banner, 2 tệp",
+      "oct_winner_idx": 1
     }
   ],
   "note": "Số tháng 10 lấy từ review giao ban (trang 09–10). Tệp và thời gian khác tháng 11, chỉ đối chiếu xu hướng."
@@ -289,37 +321,46 @@
 
     function renderReviewSlide() {
       if (!REVIEW) return;
-      const axis = row => `<li><span class="font-extrabold text-[#003B95]">${row[0]}:</span> ${row[1]}</li>`;
+      const axis  = row => `<li><span class="font-extrabold text-[#003B95]">${row[0]}:</span> ${row[1]}</li>`;
       const axisW = row => `<li><span class="font-extrabold text-[#93C5FD]">${row[0]}:</span> ${row[1]}</li>`;
 
-      // layout: [banner-group | bài học+áp dụng] per row; 2 rows stacked
       const rows = REVIEW.items.map(it => {
-        const imgs = (it.oct_imgs || []).map((src, k) => {
-          const isWin = it.oct_ctrs && it.oct_ctrs[k] === it.oct_ctr;
+        // Banner group card — matches giao ban reference layout
+        const banners = (it.oct_imgs || []).map((src, k) => {
+          const win = k === it.oct_winner_idx;
+          const lines = (it.oct_ctrs || [])[k] || [];
           return `
-            <div class="flex flex-col items-center gap-1.5 flex-1">
-              <img src="${src}" alt="Option ${k+1}" class="h-[172px] w-auto rounded-lg border-2 ${isWin ? 'border-[#003B95]' : 'border-slate-300'}" />
-              <p class="mono text-base font-extrabold ${isWin ? 'text-[#003B95]' : 'text-[#64748B]'}">${it.oct_ctrs ? it.oct_ctrs[k] : ''}</p>
+            <div class="flex flex-col flex-1 gap-2">
+              <img src="${src}" alt="Option ${k+1}"
+                class="w-full rounded-xl object-cover border-[3px] ${win ? 'border-red-500' : 'border-slate-200'}"
+                style="height:160px;object-fit:cover;object-position:center top;" />
+              <div class="text-sm font-semibold text-[#334155] leading-tight space-y-0.5">
+                ${lines.map(l => `<div class="flex items-baseline justify-between gap-2">
+                  <span class="text-[#64748B]">${l.label}</span>
+                  <span class="mono font-extrabold ${win ? 'text-[#003B95]' : 'text-[#64748B]'}">${l.value}</span>
+                </div>`).join('')}
+              </div>
             </div>`;
         }).join('');
+
+        const groupCard = `
+          <div class="border border-slate-200 rounded-xl p-3 bg-white shrink-0 w-[390px]">
+            <p class="text-xs text-[#64748B] font-semibold mb-2.5">
+              <span class="font-extrabold text-[#003B95] mr-1">${it.uc}</span> · ${it.oct_group_label || it.label}
+            </p>
+            <div class="flex gap-3">${banners}</div>
+          </div>`;
+
         return `
-          <div class="flex gap-4 border-t-2 border-slate-100 pt-3 first:border-0 first:pt-0">
-            <!-- banner group -->
-            <div class="flex flex-col gap-2 w-[460px] shrink-0">
-              <div class="flex items-center gap-2 mb-1">
-                <span class="mono text-xs font-extrabold bg-[#003B95] text-white px-2 py-0.5 rounded">${it.uc}</span>
-                <p class="text-sm font-extrabold text-[#0F172A]">${it.label}</p>
-              </div>
-              <div class="flex gap-3">${imgs}</div>
-            </div>
-            <!-- lessons + applied -->
+          <div class="flex gap-4 items-stretch border-t border-slate-100 pt-4 first:border-0 first:pt-0">
+            ${groupCard}
             <div class="flex gap-3 flex-1">
-              <div class="flex-1 border-l-4 border-[#F59E0B] bg-[#F8FAFC] rounded-r-lg px-3 py-2.5">
+              <div class="flex-1 border-l-4 border-[#F59E0B] bg-[#F8FAFC] rounded-r-xl px-3 py-2.5">
                 <p class="text-xs font-extrabold text-[#003B95] uppercase tracking-wide mb-1.5">Bài học từ tháng 10</p>
                 <ul class="space-y-1.5 text-sm font-semibold text-[#0F172A] leading-snug">${it.lessons.map(axis).join('')}</ul>
               </div>
-              <div class="flex-1 bg-[#0B1F4B] text-white rounded-lg px-3 py-2.5">
-                <p class="text-xs font-extrabold uppercase tracking-wide text-[#93C5FD] mb-1.5">Áp dụng vào tháng 11 <span class="text-[#34D399]">(${it.nov_label})</span></p>
+              <div class="flex-1 bg-[#0B1F4B] text-white rounded-xl px-3 py-2.5">
+                <p class="text-xs font-extrabold uppercase tracking-wide text-[#93C5FD] mb-1.5">Áp dụng tháng 11 <span class="text-[#34D399]">(${it.nov_label})</span></p>
                 <ul class="space-y-1.5 text-sm font-semibold leading-snug">${it.applied.map(axisW).join('')}</ul>
               </div>
             </div>
@@ -332,7 +373,7 @@
             <span class="mono text-base font-extrabold bg-[#1877F2] text-white px-3 py-0.5 rounded">REVIEW THÁNG 10</span>
             <h2 class="text-2xl font-extrabold text-[#003B95] leading-tight mt-3">${REVIEW.title}</h2>
           </div>
-          <div class="flex flex-col gap-4 mt-4">${rows}</div>
+          <div class="flex flex-col gap-0 mt-4">${rows}</div>
           <p class="text-xs text-[#64748B] mt-3">${REVIEW.note}</p>
           ${footer(3)}
         </section>`;
