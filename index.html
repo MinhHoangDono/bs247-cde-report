@@ -52,7 +52,6 @@
     <p class="text-base font-extrabold uppercase tracking-widest text-[#F59E0B]">BS247 · MKT Analytics</p>
     <h1 class="text-6xl font-extrabold leading-tight mt-4 max-w-4xl">Báo cáo hiệu quả Marketing Asset</h1>
     <p class="text-2xl font-bold text-blue-100 mt-5">Pop-up In-App · Order tháng 11/2026</p>
-    <div class="slide-footer" style="color:#BFDBFE"><span>Bác Sĩ 247</span><span>01 / <span data-total></span></span></div>
   </section>
 
   <!-- SLIDE 2: TỔNG QUAN -->
@@ -69,7 +68,6 @@
       </thead>
       <tbody id="overview-body" class="text-base"></tbody>
     </table>
-    <div class="slide-footer"><span>BS247 · Order tháng 11/2026</span><span>02 / <span data-total></span></span></div>
   </section>
 
   <!-- SLIDE 3: REVIEW THÁNG 10 (render bằng JS, chỉ hiện khi có dữ liệu) -->
@@ -344,7 +342,7 @@
 
     // ---------- Slide review tháng 10 (gộp, sau tổng quan) ----------
     const pad = n => String(n).padStart(2, '0');
-    const footer = pageNo => `<div class="slide-footer"><span>BS247 · Order tháng 11/2026</span><span>${pad(pageNo)} / ${pad(TOTAL)}</span></div>`;
+    const footer = pageNo => ``;
 
     function renderReviewSlide() {
       if (!REVIEW) return;
