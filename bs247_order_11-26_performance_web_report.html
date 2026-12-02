@@ -104,7 +104,8 @@
     ],
     "learnings": [
       "Call-to-action: đổi thành “Tạo Hồ Sơ Ngay”, thay cho “Chạm vào xem ngay”.",
-      "Màn hình tính năng thật (kèm huyết áp, đường huyết, hồ sơ bố mẹ), đúng với Tiêu đề."
+      "Màn hình tính năng thật với hồ sơ bố mẹ và con cái, cho thấy rõ sản phẩm.",
+      "Đề xuất đợt sau: “Tạo hồ sơ cho cả nhà”."
     ]
   },
   {
@@ -129,7 +130,8 @@
     ],
     "learnings": [
       "Call-to-action: đổi thành “Nhận tư vấn ngay”, thay cho “Chạm vào xem ngay”.",
-      "Tiêu đề: đặt Bác Sĩ 247 lên đầu, “Bác sĩ 247 luôn sẵn sàng giải đáp thắc mắc về sức khỏe của bạn”, thay cho “Tất tần tật về sức khỏe, có bác sĩ 247 luôn đồng hành”."
+      "Tiêu đề: đưa Bác Sĩ 247 lên đầu, nhấn giá trị bác sĩ đồng hành.",
+      "Đề xuất đợt sau: “Hỏi bác sĩ đầu tiên của bạn”."
     ]
   },
   {
@@ -143,17 +145,18 @@
         "name": "Đọc & phân tích huyết áp bản thân",
         "delivered": 111,
         "clicks": 15,
-        "image": "assets/order-11-26/uc3-opt1.png"
+        "image": "assets/order-11-26/uc3-opt1.jpg"
       },
       {
         "name": "Cập nhật huyết áp cho người thân",
         "delivered": 102,
         "clicks": 8,
-        "image": "assets/order-11-26/uc3-opt2.png"
+        "image": "assets/order-11-26/uc3-opt2.jpg"
       }
     ],
     "learnings": [
-      "Thông điệp cập nhật chỉ số đường huyết và huyết áp tốt hơn tính năng báo cáo tuần: dễ hiểu với khách hàng và là mối quan tâm đầu tiên."
+      "Thông điệp dễ hiểu hơn so với báo cáo tuần: cập nhật chỉ số đường huyết và huyết áp là mối quan tâm đầu tiên.",
+      "Hình máy đo huyết áp với tiêu đề “Cập nhật hồ sơ của bạn”."
     ]
   },
   {
@@ -218,11 +221,11 @@
           const win = isWinner(j);
           return `
             <div class="flex flex-col gap-3">
-              <img src="${o.image}" alt="${o.name}" loading="lazy" class="h-[270px] w-auto mx-auto rounded-lg bg-slate-100 ${win ? 'border-2 border-[#003B95]' : 'border border-slate-300'}" />
+              <img src="${o.image}" alt="${o.name}" loading="lazy" class="h-[320px] w-auto mx-auto rounded-lg bg-slate-100 ${win ? 'border-2 border-[#003B95]' : 'border border-slate-300'}" />
               <div class="${win ? 'border-2 border-[#003B95] bg-[#EFF6FF]' : 'border-2 border-slate-200'} rounded-lg p-3">
                 <div class="flex items-center justify-between gap-2">
                   <p class="text-xs font-extrabold text-[#64748B] uppercase">Option ${j + 1}</p>
-                  ${win ? '<span class="text-xs font-extrabold bg-[#003B95] text-white px-2 py-0.5 rounded">CTR cao hơn</span>' : ''}
+                  ${win ? '<span class="text-xs font-extrabold bg-[#003B95] text-white px-2 py-0.5 rounded">Winner</span>' : ''}
                 </div>
                 <p class="text-sm font-extrabold text-[#0F172A] leading-snug">${o.name}</p>
                 <div class="flex items-end justify-between mt-1">
@@ -242,19 +245,18 @@
                 <span class="mono text-base font-extrabold bg-[#003B95] text-white px-3 py-0.5 rounded">${u.id}</span>
               </div>
               <h2 class="text-3xl font-extrabold text-[#003B95] leading-tight mt-3">${u.title}</h2>
-              <div class="grid grid-cols-[1fr_1fr_340px] gap-6 mt-4 text-sm">
-                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Tệp khách hàng</p><p class="font-bold leading-snug mt-0.5">${u.segment}</p></div>
-                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Mục tiêu</p><p class="font-bold mt-0.5">${u.goal}</p></div>
-                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Hình thức</p><p class="font-bold mt-0.5">${u.format}</p></div>
-              </div>
             </div>
 
             <div class="grid grid-cols-[1fr_1fr_340px] gap-6 mt-6">
               ${cols}
 
-              <div class="self-start border-l-4 border-[#F59E0B] bg-[#F8FAFC] rounded-lg p-4">
-                <p class="text-xs font-extrabold text-[#003B95] uppercase tracking-wide">Bài học chính</p>
-                <ul class="list-disc pl-5 mt-2 space-y-3 text-base font-semibold text-[#0F172A] leading-relaxed">${learnings}</ul>
+              <div class="flex flex-col gap-3 self-start">
+                <div class="border-l-4 border-[#F59E0B] bg-[#F8FAFC] rounded-lg p-4">
+                  <p class="text-xs font-extrabold text-[#003B95] uppercase tracking-wide">Bài học chính</p>
+                  <ul class="list-disc pl-5 mt-2 space-y-3 text-base font-semibold text-[#0F172A] leading-relaxed">${learnings}</ul>
+                </div>
+                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Tệp khách hàng</p><p class="font-bold leading-snug mt-0.5">${u.segment}</p></div>
+                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Hình thức</p><p class="font-bold mt-0.5">${u.format}</p></div>
               </div>
             </div>
 
