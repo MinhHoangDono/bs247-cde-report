@@ -64,8 +64,6 @@
         <tr class="text-sm font-extrabold uppercase text-[#003B95] border-b-4 border-[#003B95]">
           <th class="py-3 pr-4 w-[200px]">Use case</th>
           <th class="py-3 pr-4">Tệp khách hàng</th>
-          <th class="py-3 pr-4 w-[150px]">Mục tiêu</th>
-          <th class="py-3 pr-4 w-[150px]">Hình thức</th>
           <th class="py-3 w-[190px]">Thiết kế</th>
         </tr>
       </thead>
@@ -87,7 +85,7 @@
     const UCS = /*UCS_START*/[
   {
     "id": "UC1",
-    "title": "Onboarding · Chủ hộ gia đình",
+    "title": "Chủ hộ gia đình",
     "segment": "Chủ hộ family package hoặc chủ hộ gia đình có vaccine, chưa onboard BS247",
     "goal": "Onboarding",
     "format": "Pop-up · A/B",
@@ -113,8 +111,8 @@
   },
   {
     "id": "UC2",
-    "title": "Acquisition · Đã tạo hồ sơ, chưa dùng tính năng",
-    "segment": "Đã tạo hồ sơ xong nhưng chưa dùng tính năng nào",
+    "title": "Đã tạo hồ sơ, chưa dùng tính năng",
+    "segment": "Đã tạo hồ sơ xong nhưng chưa dùng tính năng nào · Tệp cảm cúm & bệnh mạn tính chưa onboard",
     "goal": "Acquisition",
     "format": "Pop-up · A/B",
     "options": [
@@ -139,7 +137,7 @@
   },
   {
     "id": "UC3",
-    "title": "Retention · Đã đo huyết áp hoặc dùng báo cáo tuần",
+    "title": "Đã đo huyết áp hoặc dùng báo cáo tuần",
     "segment": "Đã từng đo huyết áp hoặc dùng báo cáo tuần",
     "goal": "Retention",
     "format": "Pop-up · A/B",
@@ -303,10 +301,9 @@
         <tr class="border-b-2 border-slate-200 align-middle">
           <td class="py-1.5 pr-4">
             <p class="text-xl font-extrabold text-[#003B95]">${u.id}</p>
+            <p class="text-sm font-semibold text-[#64748B]">${u.title}</p>
           </td>
           <td class="py-1.5 pr-4 font-bold text-[#0F172A] leading-snug">${u.segment}</td>
-          <td class="py-1.5 pr-4 font-extrabold">${u.goal}</td>
-          <td class="py-1.5 pr-4 font-extrabold">${u.format}</td>
           <td class="py-1.5">
             <div class="flex gap-2">
               ${u.options.map(o => `<img src="${o.image}" alt="${o.name}" title="${o.name}" loading="lazy" class="h-[64px] w-auto rounded border border-slate-300" />`).join('')}
@@ -432,7 +429,6 @@
                   <ul class="list-disc pl-5 mt-2 space-y-2 text-base font-semibold text-[#0F172A] leading-relaxed">${learnings}</ul>
                 </div>
                 <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Tệp khách hàng</p><p class="font-bold leading-snug mt-0.5">${u.segment}</p></div>
-                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2 flex items-baseline gap-2"><p class="text-xs font-extrabold uppercase text-[#64748B]">Hình thức</p><p class="font-bold">${u.format}</p></div>
               </div>
             </div>
 
