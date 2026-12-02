@@ -222,16 +222,16 @@
               <h2 class="text-3xl font-extrabold text-[#003B95] leading-tight mt-3">${u.title}</h2>
             </div>
 
-            <div class="grid grid-cols-[1fr_1fr_340px] gap-6 mt-6">
+            <div class="grid grid-cols-[1fr_1fr_400px] gap-6 mt-6">
               ${cols}
 
-              <div class="flex flex-col gap-3 self-start">
-                <div class="border-l-4 border-[#F59E0B] bg-[#F8FAFC] rounded-lg p-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex-1 border-l-4 border-[#F59E0B] bg-[#F8FAFC] rounded-lg p-4">
                   <p class="text-xs font-extrabold text-[#003B95] uppercase tracking-wide">Bài học chính</p>
-                  <ul class="list-disc pl-5 mt-2 space-y-3 text-base font-semibold text-[#0F172A] leading-relaxed">${learnings}</ul>
+                  <ul class="list-disc pl-5 mt-2 space-y-2 text-base font-semibold text-[#0F172A] leading-relaxed">${learnings}</ul>
                 </div>
                 <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Tệp khách hàng</p><p class="font-bold leading-snug mt-0.5">${u.segment}</p></div>
-                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2.5"><p class="text-xs font-extrabold uppercase text-[#64748B]">Hình thức</p><p class="font-bold mt-0.5">${u.format}</p></div>
+                <div class="bg-[#F1F5F9] rounded-lg px-4 py-2 flex items-baseline gap-2"><p class="text-xs font-extrabold uppercase text-[#64748B]">Hình thức</p><p class="font-bold">${u.format}</p></div>
               </div>
             </div>
 
