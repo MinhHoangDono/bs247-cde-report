@@ -381,13 +381,10 @@
         return `
           <div class="flex gap-4 items-stretch border-t border-slate-100 pt-4 first:border-0 first:pt-0">
             ${groupCard}
-            <div class="flex-1 bg-[#0B1F4B] text-white rounded-xl px-4 py-3">
-              <p class="text-xs font-extrabold uppercase tracking-wide text-[#93C5FD] mb-2">
-                Bài học & Cải tiến tháng 11
-                <span class="ml-2 text-[#34D399]">· ${it.combined_label || it.label}</span>
-              </p>
-              <ul class="space-y-2 text-sm font-semibold leading-snug">
-                ${(it.combined || []).map(r => `<li><span class="font-extrabold text-[#93C5FD]">${r[0]}:</span> ${r[1]}</li>`).join('')}
+            <div class="flex-1 border-l-4 border-[#F59E0B] bg-[#F8FAFC] rounded-r-xl px-4 py-3">
+              <p class="text-xs font-extrabold uppercase tracking-wide text-[#003B95] mb-3">Bài học & Cải tiến tháng 11</p>
+              <ul class="space-y-3 text-base font-semibold text-[#0F172A] leading-snug">
+                ${(it.combined || []).map(r => `<li><span class="font-extrabold text-[#003B95]">${r[0]}:</span> ${r[1]}</li>`).join('')}
               </ul>
             </div>
           </div>`;
